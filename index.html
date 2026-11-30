@@ -3,113 +3,1093 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ВикСония — Салон красоты в Новосибирске</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>Салон красоты «ВикСония» — Новосибирск</title>
+<meta name="description" content="Салон красоты ВикСония в Новосибирске: маникюр, парикмахер, наращивание ресниц, брови, депиляция, массаж, визаж. Запишитесь онлайн!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
+:root{
+  --fuchsia:#E91E63;
+  --ruby:#FF1744;
+  --wine:#6A0538;
+  --wine-dark:#3E0222;
+  --coral:#FF6D00;
+  --gold:#FFD54F;
+  --white:#FFFFFF;
+  --ink:#2A0418;
+  --grad-main:linear-gradient(135deg,#FF1744 0%,#E91E63 45%,#6A0538 100%);
+  --grad-btn:linear-gradient(135deg,#FF1744 0%,#E91E63 55%,#FF6D00 100%);
+  --radius:22px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Montserrat',sans-serif;background:#fff5f8;color:#2b0918;line-height:1.5}
-a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(233,30,99,.12)}
-.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;background:linear-gradient(45deg,#d81b60,#ff1744);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.btn{background:linear-gradient(135deg,#ff1744,#d81b60);color:#fff;padding:12px 24px;border-radius:50px;font-weight:700;border:none;cursor:pointer;display:inline-block;box-shadow:0 8px 20px rgba(233,30,99,.35);transition:.25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(233,30,99,.5)}
-.hero{background:linear-gradient(135deg,#6a0538 0%,#c2185b 55%,#ff1744 100%);color:#fff;padding:70px 5%;text-align:center;border-radius:0 0 36px 36px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,54px);margin-bottom:16px}
-.hero p{max-width:650px;margin:0 auto 28px;font-size:17px;opacity:.95}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn-light{background:#fff;color:#c2185b}
-section{padding:56px 5%;max-width:1160px;margin:0 auto}
-h2{font-family:'Playfair Display',serif;font-size:34px;text-align:center;margin-bottom:32px;color:#6a0538}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
-.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(106,5,56,.08);border-top:5px solid #e91e63;display:flex;flex-direction:column;justify-content:space-between}
-.card h3{font-size:20px;color:#ad1457;margin-bottom:10px}
-.card ul{list-style:none;margin:12px 0 18px;font-size:14px}
-.card li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #f8bbd0}
-.card li b{color:#d81b60;white-space:nowrap;margin-left:8px}
-.contacts{background:linear-gradient(135deg,#4a0426,#880e4f);color:#fff;border-radius:28px;padding:40px 6%;text-align:center}
-.contacts h2{color:#fff}
-.contacts p{margin:10px 0;font-size:17px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:16px}
-.modal-box{background:#fff;padding:28px;border-radius:24px;max-width:400px;width:100%;position:relative}
-.modal-box input,.modal-box select{width:100%;padding:12px;margin:8px 0 14px;border:2px solid #f8bbd0;border-radius:12px;font-family:inherit}
-.close{position:absolute;top:14px;right:18px;font-size:24px;cursor:pointer;color:#ad1457}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+.container{width:min(1200px,92%);margin:0 auto}
+section{padding:110px 0;position:relative}
+.section-tag{
+  display:inline-block;padding:7px 18px;border-radius:999px;
+  background:linear-gradient(90deg,#FFD54F,#FF6D00);color:var(--wine-dark);
+  font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;
+}
+.section-title{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--wine);margin-bottom:16px}
+.section-title span{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{max-width:640px;color:#5a2141;font-size:1.05rem}
+.section-head{text-align:center;margin-bottom:60px}
+.section-head .section-sub{margin:0 auto}
+
+/* Buttons */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 32px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;
+  font-family:inherit;font-weight:800;font-size:1rem;color:#fff;
+  background:var(--grad-btn);background-size:200% 200%;
+  box-shadow:0 12px 28px rgba(233,30,99,.45),0 0 22px rgba(255,109,0,.35);
+  transition:transform .3s ease,box-shadow .3s ease,background-position .6s ease;
+  overflow:hidden;isolation:isolate;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s ease;
+}
+.btn:hover{transform:translateY(-4px) scale(1.03);background-position:100% 50%;
+  box-shadow:0 18px 40px rgba(233,30,99,.6),0 0 36px rgba(255,214,79,.6)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(-1px) scale(.99)}
+.btn-light{background:#fff;color:var(--wine);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.btn-light:hover{box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 30px rgba(255,213,79,.8);color:var(--fuchsia)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.btn-outline:hover{background:#fff;color:var(--wine);box-shadow:0 14px 30px rgba(255,255,255,.35)}
+.btn-vk{background:linear-gradient(135deg,#0077FF,#005BD1);box-shadow:0 12px 28px rgba(0,119,255,.4)}
+.btn-vk:hover{box-shadow:0 18px 40px rgba(0,119,255,.6)}
+.btn-sm{padding:11px 22px;font-size:.92rem}
+
+/* Header */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s ease;
+  background:rgba(106,5,56,.35);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.header.scrolled{background:rgba(62,2,34,.9);box-shadow:0 8px 30px rgba(62,2,34,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px;transition:height .4s}
+.header.scrolled .nav{height:70px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo-mark{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,#FFD54F,#FF6D00);color:var(--wine-dark);
+  font-family:'Playfair Display',serif;font-weight:800;font-size:1.25rem;
+  box-shadow:0 6px 18px rgba(255,109,0,.5);
+}
+.logo-text{font-family:'Playfair Display',serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+.logo-text small{display:block;font-family:'Manrope',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.menu{display:flex;gap:30px;list-style:none}
+.menu a{color:#fff;font-weight:600;font-size:.95rem;position:relative;padding:6px 0;opacity:.92}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:3px;background:var(--gold);transition:width .35s}
+.menu a:hover{opacity:1}
+.menu a:hover::after{width:100%}
+.header-right{display:flex;align-items:center;gap:18px}
+.header-phone{color:#fff;font-weight:700;font-size:.95rem;white-space:nowrap}
+.header-phone:hover{color:var(--gold)}
+.burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:3px;background:#fff;border-radius:3px;transition:.3s}
+.burger span:nth-child(1){top:14px}
+.burger span:nth-child(2){top:21px}
+.burger span:nth-child(3){top:28px}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  position:fixed;top:82px;left:0;right:0;z-index:99;background:rgba(62,2,34,.97);
+  padding:12px 6% 28px;display:flex;flex-direction:column;gap:6px;
+  transform:translateY(-120%);opacity:0;transition:transform .4s ease,opacity .4s ease;
+}
+.mobile-menu.open{transform:none;opacity:1}
+.mobile-menu a{color:#fff;font-weight:700;font-size:1.1rem;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+
+/* ---------- Premium art cards (CSS gradients + inline SVG) ---------- */
+.art{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.art > svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.art::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,236,170,.55),transparent 34%),
+    radial-gradient(circle at 88% 92%,rgba(255,160,40,.35),transparent 42%);
+  mix-blend-mode:screen;
+}
+.art::after{ /* gold sheen sweep */
+  content:"";position:absolute;inset:-30%;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,240,180,.5) 50%,transparent 58%);
+  transform:translateX(-70%);animation:sheen 7s ease-in-out infinite;mix-blend-mode:screen;
+}
+.art.bg-2::after,.art.bg-5::after{animation-delay:-3s}
+@keyframes sheen{0%{transform:translateX(-80%)}55%,100%{transform:translateX(80%)}}
+.art > svg{z-index:1}
+.bg-1{background:linear-gradient(160deg,#FF4D7A 0%,#E91E63 42%,#6A0538 100%)}
+.bg-2{background:linear-gradient(170deg,#8E0A44 0%,#6A0538 45%,#3E0222 100%)}
+.bg-3{background:linear-gradient(160deg,#FF6D00 0%,#E91E63 40%,#880E4F 100%)}
+.bg-4{background:linear-gradient(180deg,#4A0A2E 0%,#2A0418 100%)}
+.bg-5{background:linear-gradient(160deg,#FF1744 0%,#C2185B 50%,#6A0538 100%)}
+.bg-6{background:linear-gradient(170deg,#F06292 0%,#AD1457 50%,#4A0A2E 100%)}
+.bg-7{background:linear-gradient(165deg,#FFB38A 0%,#E91E63 48%,#6A0538 100%)}
+.bg-8{background:linear-gradient(170deg,#6A0538 0%,#3E0222 60%,#1F0112 100%)}
+.bg-hero{background:linear-gradient(160deg,#FF4D7A 0%,#E91E63 40%,#6A0538 100%)}
+
+/* Gentle floating / breathing / twinkling for SVG groups */
+.fl{transform-box:fill-box;transform-origin:center;animation:fl 7s ease-in-out infinite}
+.fl2{transform-box:fill-box;transform-origin:center;animation:fl 9s ease-in-out infinite reverse}
+.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite}
+.tw.d1{animation-delay:-1s}.tw.d2{animation-delay:-2s}.tw.d3{animation-delay:-.6s}.tw.d4{animation-delay:-2.6s}
+.spin{transform-origin:200px 250px;animation:spin 46s linear infinite}
+.draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 3.2s ease-out forwards}
+.draw.d2{animation-delay:.5s}.draw.d3{animation-delay:1s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+@keyframes tw{0%,100%{transform:scale(.4);opacity:.35}50%{transform:scale(1.15);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;color:#fff;overflow:hidden;position:relative;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,214,79,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(255,109,0,.35),transparent 45%),
+    linear-gradient(135deg,#FF1744 0%,#E91E63 40%,#6A0538 100%);
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:float 9s ease-in-out infinite}
+.hero::before{width:380px;height:380px;background:#FFD54F;top:-80px;right:-60px}
+.hero::after{width:320px;height:320px;background:#FF6D00;bottom:-100px;left:-80px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.9rem;margin-bottom:24px;
+  backdrop-filter:blur(6px);
+}
+.hero-badge i{width:9px;height:9px;border-radius:50%;background:#FFD54F;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,213,79,.8)}70%{box-shadow:0 0 0 14px rgba(255,213,79,0)}100%{box-shadow:0 0 0 0 rgba(255,213,79,0)}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.7rem);font-weight:800;margin-bottom:22px;text-shadow:0 6px 30px rgba(62,2,34,.35)}
+.hero h1 em{font-style:italic;color:#FFD54F}
+.hero p.lead{font-size:1.12rem;max-width:560px;opacity:.95;margin-bottom:36px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+.hero-stats{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:#FFD54F}
+.hero-stats div span{font-size:.88rem;opacity:.9}
+.hero-visual{position:relative;justify-self:center;width:min(440px,100%)}
+.hero-card{
+  position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;
+  border:6px solid rgba(255,255,255,.85);box-shadow:0 40px 80px rgba(62,2,34,.55);
+  transform:rotate(2.5deg);transition:transform .6s ease;
+}
+.hero-card:hover{transform:rotate(0deg) scale(1.02)}
+.hero-float{
+  position:absolute;background:#fff;color:var(--wine);border-radius:18px;padding:14px 18px;
+  box-shadow:0 20px 40px rgba(62,2,34,.35);font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:10px;
+  animation:float 7s ease-in-out infinite;z-index:3;
+}
+.hero-float .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--grad-btn);color:#fff;font-size:1.1rem}
+.hero-float.f1{left:-30px;bottom:60px}
+.hero-float.f2{right:-20px;top:40px;animation-delay:-3s}
+
+/* Advantages */
+.adv{background:#fff}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.adv-card{
+  padding:38px 30px;border-radius:var(--radius);color:#fff;position:relative;overflow:hidden;
+  transition:transform .4s ease,box-shadow .4s ease;
+}
+.adv-card:nth-child(1){background:linear-gradient(135deg,#FF1744,#E91E63)}
+.adv-card:nth-child(2){background:linear-gradient(135deg,#E91E63,#6A0538)}
+.adv-card:nth-child(3){background:linear-gradient(135deg,#FF6D00,#FF1744)}
+.adv-card:nth-child(4){background:linear-gradient(135deg,#6A0538,#E91E63)}
+.adv-card:nth-child(5){background:linear-gradient(135deg,#FFB300,#FF6D00)}
+.adv-card:hover{transform:translateY(-10px);box-shadow:0 26px 50px rgba(233,30,99,.35)}
+.adv-card .ico{font-size:2.4rem;margin-bottom:18px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.adv-card h3{font-size:1.35rem;margin-bottom:10px}
+.adv-card p{opacity:.95;font-size:.96rem}
+.adv-card.gold h3,.adv-card.gold p{color:var(--wine-dark)}
+
+/* Services */
+.services{background:linear-gradient(180deg,#fff 0%,#FFF0F5 100%)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.service{
+  background:#fff;border-radius:28px;padding:36px 32px 32px;position:relative;overflow:hidden;
+  box-shadow:0 18px 40px rgba(106,5,56,.12);transition:transform .45s ease,box-shadow .45s ease;
+  display:flex;flex-direction:column;border:2px solid transparent;
+}
+.service::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:var(--accent,var(--grad-main))}
+.service::after{
+  content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-70px;
+  background:var(--accent,var(--grad-main));opacity:.12;transition:transform .6s ease;
+}
+.service:hover{transform:translateY(-12px);box-shadow:0 34px 60px rgba(233,30,99,.28);border-color:var(--accent-solid,#E91E63)}
+.service:hover::after{transform:scale(2.2)}
+.service .num{
+  font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:800;line-height:1;
+  background:var(--accent,var(--grad-main));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;margin-bottom:14px;
+}
+.service .ic{font-size:2.2rem;margin-bottom:12px}
+.service h3{font-size:1.5rem;color:var(--wine);margin-bottom:12px}
+.service p{color:#5a2141;margin-bottom:14px;font-size:.98rem;flex:1}
+.service .price{font-size:.88rem;font-weight:700;color:var(--fuchsia);margin-bottom:22px}
+.service .btn{align-self:flex-start;background:var(--accent,var(--grad-btn));box-shadow:0 12px 26px rgba(233,30,99,.35)}
+.s1{--accent:linear-gradient(135deg,#FF1744,#E91E63);--accent-solid:#FF1744}
+.s2{--accent:linear-gradient(135deg,#6A0538,#E91E63);--accent-solid:#6A0538}
+.s3{--accent:linear-gradient(135deg,#E91E63,#FF6D00);--accent-solid:#E91E63}
+.s4{--accent:linear-gradient(135deg,#FF6D00,#FFD54F);--accent-solid:#FF6D00}
+.s5{--accent:linear-gradient(135deg,#FF1744,#FF6D00);--accent-solid:#FF1744}
+.s6{--accent:linear-gradient(135deg,#E91E63,#6A0538);--accent-solid:#E91E63}
+.s7{--accent:linear-gradient(135deg,#FFD54F,#FF6D00);--accent-solid:#FF6D00}
+.s4 .btn,.s7 .btn{color:var(--wine-dark);background:linear-gradient(135deg,#FFD54F,#FF6D00)}
+
+/* Gallery */
+.gallery{background:#fff}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:48px}
+.filter-btn{
+  padding:12px 26px;border-radius:999px;border:2px solid var(--fuchsia);background:#fff;color:var(--fuchsia);
+  font-family:inherit;font-weight:800;cursor:pointer;transition:all .3s ease;font-size:.95rem;
+}
+.filter-btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(233,30,99,.3)}
+.filter-btn.active{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(233,30,99,.45)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.gallery-item{
+  position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in;margin:0;
+  box-shadow:0 14px 30px rgba(106,5,56,.18);border:1px solid rgba(255,213,79,.5);
+}
+.gallery-item.hide{display:none}
+.gallery-item.appear{animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.gallery-item:hover > svg,.gallery-item:hover .art > svg,.gallery-item:focus-visible .art > svg{transform:scale(1.08)}
+.gallery-item:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.gallery-item .overlay{
+  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+  background:linear-gradient(180deg,transparent 45%,rgba(62,2,34,.9));color:#fff;opacity:0;transition:opacity .4s ease;
+}
+.gallery-item:hover .overlay,.gallery-item:focus-visible .overlay{opacity:1}
+.gallery-item .overlay b{font-family:'Playfair Display',serif;font-size:1.3rem}
+.gallery-item .overlay span{font-size:.85rem;color:#FFD54F;font-weight:700}
+.gallery-item .zoom{
+  position:absolute;top:16px;right:16px;z-index:4;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--fuchsia);
+  display:grid;place-items:center;font-size:1.1rem;box-shadow:0 8px 20px rgba(0,0,0,.25);
+  transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.6,1);
+}
+.gallery-item:hover .zoom{transform:scale(1)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;background:rgba(40,0,20,.94);display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;padding:30px;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-stage{
+  position:relative;width:min(520px,80vw);aspect-ratio:3/4;max-height:84vh;border-radius:22px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,213,79,.6);
+  transform:scale(.92);transition:transform .4s cubic-bezier(.3,1.4,.6,1);
+}
+.lightbox.open .lb-stage{transform:scale(1)}
+.lb-btn{
+  position:absolute;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;background:var(--grad-btn);color:#fff;
+  font-size:1.5rem;display:grid;place-items:center;box-shadow:0 10px 26px rgba(233,30,99,.5);transition:transform .3s;
+}
+.lb-btn:hover{transform:scale(1.12)}
+.lb-close{top:24px;right:24px}
+.lb-prev{left:24px;top:50%;transform:translateY(-50%)}
+.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+.lb-prev:hover,.lb-next:hover{transform:translateY(-50%) scale(1.12)}
+.lb-counter{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#FFD54F;font-weight:800;letter-spacing:.06em;text-align:center;white-space:nowrap}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:900;background:rgba(62,2,34,.75);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;visibility:hidden;transition:all .35s ease;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{
+  width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:30px;background:#fff;position:relative;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);transform:translateY(40px) scale(.94);transition:transform .5s cubic-bezier(.3,1.4,.6,1);
+}
+.modal.open .modal-box{transform:none}
+.modal-head{padding:36px 38px 26px;background:var(--grad-main);color:#fff;border-radius:30px 30px 0 0;position:relative;overflow:hidden}
+.modal-head::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,213,79,.3);right:-60px;top:-80px}
+.modal-head h3{font-size:1.9rem;margin-bottom:6px;position:relative;z-index:1}
+.modal-head p{opacity:.95;position:relative;z-index:1;font-size:.95rem}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.22);color:#fff;
+  font-size:1.3rem;cursor:pointer;z-index:2;transition:.3s;
+}
+.modal-close:hover{background:#fff;color:var(--fuchsia);transform:rotate(90deg)}
+.booking-form{padding:30px 38px 36px;display:grid;gap:18px}
+.field label{display:block;font-weight:800;font-size:.88rem;color:var(--wine);margin-bottom:7px}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:14px;border:2px solid #FFD1E0;background:#FFF8FA;
+  font-family:inherit;font-size:1rem;color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s,background .3s;
+  -webkit-appearance:none;appearance:none;
+}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--fuchsia) 50%),linear-gradient(135deg,var(--fuchsia) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--fuchsia);box-shadow:0 0 0 5px rgba(233,30,99,.15);background:#fff}
+.field input.invalid,.field select.invalid{border-color:var(--ruby);box-shadow:0 0 0 5px rgba(255,23,68,.15)}
+.field .err{display:none;color:var(--ruby);font-size:.8rem;font-weight:700;margin-top:5px}
+.field .err.show{display:block}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.booking-form .btn{width:100%;margin-top:6px}
+.success{display:none;padding:40px 38px 42px;text-align:center}
+.success.show{display:block;animation:fadeUp .6s ease both}
+.success .check{
+  width:90px;height:90px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;font-size:2.6rem;color:#fff;
+  background:var(--grad-btn);box-shadow:0 16px 40px rgba(233,30,99,.45);animation:pop .6s cubic-bezier(.3,1.6,.6,1) both;
+}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success h3{font-size:1.9rem;color:var(--wine);margin-bottom:10px}
+.success p{color:#5a2141;margin-bottom:26px}
+.success .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.success .btns .btn{font-size:.95rem;padding:14px 24px}
+
+/* Contacts */
+.contacts{background:linear-gradient(180deg,#FFF0F5 0%,#fff 100%)}
+.contacts-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:stretch}
+.info-list{display:grid;gap:20px}
+.info-item{
+  display:flex;gap:18px;align-items:flex-start;background:#fff;padding:22px 24px;border-radius:22px;
+  box-shadow:0 14px 30px rgba(106,5,56,.1);transition:transform .35s ease;
+}
+.info-item:hover{transform:translateX(8px)}
+.info-item .ico{width:52px;height:52px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;background:var(--grad-btn);color:#fff}
+.info-item h4{font-size:1.1rem;color:var(--wine);margin-bottom:4px;font-family:'Manrope',sans-serif;font-weight:800}
+.info-item p,.info-item a{color:#5a2141;font-size:1rem}
+.info-item a:hover{color:var(--fuchsia)}
+.map-box{border-radius:28px;overflow:hidden;min-height:380px;box-shadow:0 24px 50px rgba(106,5,56,.2);border:6px solid #fff;position:relative}
+.map-box iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.map-link{display:inline-block;margin-top:14px;font-weight:800;color:var(--fuchsia)}
+
+/* Footer */
+footer{
+  background:linear-gradient(180deg,#3E0222 0%,#2A0418 100%);color:#fff;padding:60px 0 30px;position:relative;overflow:hidden;
+}
+footer::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,213,79,.12);filter:blur(60px);top:-200px;right:-100px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;position:relative;z-index:1}
+.footer-grid h4{font-family:'Playfair Display',serif;font-size:1.2rem;color:#FFD54F;margin-bottom:14px}
+.footer-grid p,.footer-grid a{opacity:.85;font-size:.95rem;display:block;margin-bottom:8px}
+.footer-grid a:hover{color:#FFD54F;opacity:1}
+.footer-bottom{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:.85rem;opacity:.7;position:relative;z-index:1}
+
+/* FAB */
+.fab{
+  position:fixed;right:22px;bottom:22px;z-index:800;display:flex;align-items:center;gap:10px;
+  padding:14px 22px 14px 14px;border-radius:999px;color:#fff;font-weight:800;background:var(--grad-btn);
+  box-shadow:0 16px 36px rgba(233,30,99,.55),0 0 0 6px rgba(255,213,79,.2);animation:fabIn .8s ease both,fabPulse 3s ease-in-out 1s infinite;
+}
+.fab .fab-ico{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--fuchsia);display:grid;place-items:center;font-size:1.1rem}
+.fab:hover{transform:translateY(-3px) scale(1.04)}
+@keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes fabPulse{0%,100%{box-shadow:0 16px 36px rgba(233,30,99,.55),0 0 0 6px rgba(255,213,79,.2)}50%{box-shadow:0 16px 36px rgba(233,30,99,.55),0 0 0 14px rgba(255,213,79,0)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .menu{gap:20px}
+  .header-phone{display:none}
+  .contacts-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  section{padding:86px 0}
+  .menu,.header-right .btn{display:none}
+  .burger{display:block}
+  .hero{padding:130px 0 70px}
+  .hero-grid{grid-template-columns:1fr;gap:50px;text-align:left}
+  .hero-visual{width:min(380px,88%)}
+  .hero-float.f1{left:-8px}
+  .hero-float.f2{right:-8px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .nav{height:72px}
+  .header.scrolled .nav{height:64px}
+  .mobile-menu{top:72px}
+  .logo-text{font-size:1.15rem}
+  .logo-mark{width:40px;height:40px;font-size:1.1rem}
+  .hero-actions .btn{width:100%}
+  .hero-stats{gap:22px}
+  .hero-stats div strong{font-size:1.6rem}
+  .row-2{grid-template-columns:1fr}
+  .booking-form,.success{padding-left:24px;padding-right:24px}
+  .modal-head{padding:30px 24px 22px}
+  .footer-grid{grid-template-columns:1fr}
+  .fab span.fab-text{display:none}
+  .fab{padding:12px}
+  .lb-prev,.lb-next{top:auto;bottom:70px;transform:none}
+  .lb-prev:hover,.lb-next:hover{transform:scale(1.1)}
+  .lb-prev{left:18px}
+  .lb-next{right:18px}
+  .lb-close{top:16px;right:16px}
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .gallery-item{border-radius:18px}
+  .gallery-item .overlay{opacity:1;padding:14px}
+  .gallery-item .overlay b{font-size:1rem}
+  .gallery-item .zoom{display:none}
+  .info-item{padding:18px}
+}
+@media (hover:none){
+  .gallery-item .overlay{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">ВикСония</div>
-  <div style="display:flex;gap:14px;align-items:center">
-    <a href="tel:+79930078332" style="font-weight:700;color:#ad1457">+7 (993) 007-83-32</a>
-    <button class="btn" onclick="openM('Онлайн-запись')">Записаться</button>
+<!-- Shared SVG gradients (no external assets) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".45" stop-color="#FFD54F"/><stop offset="1" stop-color="#FF9800"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3C7"/><stop offset=".5" stop-color="#FF4D7A"/><stop offset="1" stop-color="#C2185B"/></linearGradient>
+    <linearGradient id="gWine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0175A"/><stop offset="1" stop-color="#3E0222"/></linearGradient>
+    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset=".5" stop-color="#F48FB1"/><stop offset="1" stop-color="#880E4F"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE082"/><stop offset="1" stop-color="#FF8F00"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF8E1" stop-opacity=".95"/><stop offset="1" stop-color="#FFD54F" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="ВикСония — на главную">
+      <div class="logo-mark">В</div>
+      <div class="logo-text">ВикСония<small>Салон красоты · Новосибирск</small></div>
+    </a>
+    <ul class="menu">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#gallery">Наши работы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="header-right">
+      <a class="header-phone" href="tel:+79930078332">+7 (993) 007-83-32</a>
+      <button class="btn btn-sm" data-book="">Записаться</button>
+      <button class="burger" id="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
-<div class="hero">
-  <h1>Салон красоты «ВикСония»</h1>
-  <p>Уход за собой на высшем уровне в Новосибирске. Пространство, где красота встречает искусство, а забота о себе становится настоящим ритуалом.</p>
-  <div class="hero-btns">
-    <button class="btn btn-light" onclick="openM('Онлайн-запись')">Записаться онлайн</button>
-    <a href="https://vk.ru" target="_blank" class="btn">Написать в ВК</a>
-  </div>
-</div>
-<section>
-  <h2>Услуги и прайс-лист</h2>
-  <div class="grid">
-    <div class="card"><div><h3>Брови и ресницы</h3><ul>
-      <li><span>Архитектура и окрашивание</span><b>1 400 ₽</b></li>
-      <li><span>Коррекция бровей</span><b>400 ₽</b></li>
-      <li><span>Долговременная укладка</span><b>1 500 ₽</b></li>
-      <li><span>Ламинирование ресниц</span><b>1 300 ₽</b></li>
-      <li><span>Окрашивание ресниц</span><b>500 ₽</b></li>
-      <li><span>Наращивание ресниц</span><b>по прайсу</b></li>
-    </ul></div><button class="btn" onclick="openM('Брови и ресницы')">Записаться</button></div>
-    <div class="card"><div><h3>Маникюр и парикмахер</h3><ul>
-      <li><span>Маникюр и покрытие</span><b>по прайсу</b></li>
-      <li><span>Креативный дизайн ногтей</span><b>по прайсу</b></li>
-      <li><span>Женские и мужские стрижки</span><b>по прайсу</b></li>
-      <li><span>Сложное окрашивание</span><b>по прайсу</b></li>
-      <li><span>Мелирование и укладки</span><b>по прайсу</b></li>
-    </ul></div><button class="btn" onclick="openM('Маникюр и волосы')">Записаться</button></div>
-    <div class="card"><div><h3>Визаж и депиляция</h3><ul>
-      <li><span>Дневной / экспресс макияж</span><b>2 400 ₽</b></li>
-      <li><span>Вечерний макияж</span><b>3 700 ₽</b></li>
-      <li><span>Свадебный макияж</span><b>7 000 ₽</b></li>
-      <li><span>Шугаринг и воск</span><b>по прайсу</b></li>
-      <li><span>Лазерная эпиляция</span><b>по прайсу</b></li>
-    </ul></div><button class="btn" onclick="openM('Визаж / Депиляция')">Записаться</button></div>
-    <div class="card"><div><h3>Массаж и СПА</h3><ul>
-      <li><span>Карамельный / скраб (1 зона)</span><b>1 000 ₽</b></li>
-      <li><span>Спина и голова</span><b>2 000 ₽</b></li>
-      <li><span>Расслабляющий / антицеллюл.</span><b>2 500 ₽</b></li>
-      <li><span>Скульптурный / всё тело</span><b>3 000 ₽</b></li>
-      <li><span>Обертывания</span><b>от 2 000 ₽</b></li>
-      <li><span>Полная СПА-программа</span><b>6 000 ₽</b></li>
-    </ul></div><button class="btn" onclick="openM('Массаж и СПА')">Записаться</button></div>
-  </div>
-</section>
-<section>
-  <div class="contacts">
-    <h2>Ждём вас в гости</h2>
-    <p>📍 г. Новосибирск, ул. Одоевского, д. 1/8</p>
-    <p>📞 <a href="tel:+79930078332"><b>+7 (993) 007-83-32</b></a></p>
-    <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://vk.ru" target="_blank" class="btn btn-light">Группа ВКонтакте</a>
-      <button class="btn" onclick="openM('Запись с сайта')">Оставить заявку</button>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#services">Услуги</a>
+  <a href="#gallery">Наши работы</a>
+  <a href="#contacts">Контакты</a>
+  <a href="tel:+79930078332">+7 (993) 007-83-32</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="hero-badge"><i></i> Запись открыта · Новосибирск</span>
+      <h1>Красота, которая <em>раскрывает</em> вас</h1>
+      <p class="lead">Маникюр, парикмахерская, ресницы, брови, депиляция, массаж и визаж в салоне «ВикСония». Бережный сервис, аккуратный результат и уютная атмосфера.</p>
+      <div class="hero-actions">
+        <button class="btn btn-light" data-book="">Записаться онлайн</button>
+        <a class="btn btn-outline" href="#services">Смотреть услуги</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>7</strong><span>направлений красоты</span></div>
+        <div><strong>1/8</strong><span>ул. Одоевского, Новосибирск</span></div>
+        <div><strong>24/7</strong><span>онлайн-заявка</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-card art bg-hero" role="img" aria-label="Иллюстрация: локоны, ресницы, маникюр и спа">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <circle cx="200" cy="250" r="176" fill="none" stroke="#FFD54F" stroke-width="1.5" stroke-dasharray="6 10" opacity=".75" class="spin"/>
+          <circle cx="200" cy="260" r="150" fill="url(#gGlow)" class="breathe"/>
+          <!-- arch frame -->
+          <path d="M90 470 V210 Q90 70 200 70 Q310 70 310 210 V470" fill="rgba(255,255,255,.08)" stroke="url(#gGold)" stroke-width="3"/>
+          <path d="M106 470 V214 Q106 86 200 86 Q294 86 294 214 V470" fill="none" stroke="#FFD54F" stroke-opacity=".45" stroke-width="1.5"/>
+          <!-- curls -->
+          <g class="fl">
+            <path class="draw" d="M130 430 C104 370 140 330 178 340 C214 350 206 392 178 384 C156 378 166 354 184 360" fill="none" stroke="url(#gGold)" stroke-width="14" stroke-linecap="round"/>
+            <path class="draw d2" d="M130 430 C104 370 140 330 178 340 C214 350 206 392 178 384 C156 378 166 354 184 360" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" transform="translate(-3 -3)"/>
+          </g>
+          <path class="draw d3" d="M168 300 C150 262 196 236 186 198 C178 168 146 178 152 202" fill="none" stroke="url(#gGold)" stroke-width="10" stroke-linecap="round"/>
+          <path class="draw d2" d="M168 300 C150 262 196 236 186 198 C178 168 146 178 152 202" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" transform="translate(-2 -2)"/>
+          <!-- nail polish bottle -->
+          <g class="fl" style="animation-delay:-2s">
+            <rect x="232" y="276" width="42" height="26" rx="6" fill="url(#gGold)"/>
+            <rect x="222" y="300" width="62" height="110" rx="18" fill="url(#gRose)" stroke="url(#gGold)" stroke-width="2.5"/>
+            <rect x="232" y="318" width="8" height="70" rx="4" fill="#fff" opacity=".5"/>
+          </g>
+          <!-- stones -->
+          <g class="breathe">
+            <ellipse cx="200" cy="452" rx="44" ry="16" fill="url(#gStone)"/>
+            <ellipse cx="200" cy="430" rx="32" ry="13" fill="url(#gStone)"/>
+            <ellipse cx="200" cy="411" rx="22" ry="10" fill="url(#gStone)"/>
+          </g>
+          <!-- sparkles -->
+          <g transform="translate(120 200)"><path class="tw" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#FFF3C4"/></g>
+          <g transform="translate(285 160)"><path class="tw d1" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#FFE082"/></g>
+          <g transform="translate(300 360)"><path class="tw d2" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#FFF3C4"/></g>
+          <g transform="translate(96 310)"><path class="tw d3" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z" fill="#FFE082"/></g>
+          <g transform="translate(260 96)"><path class="tw d4" d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z" fill="#FFFFFF"/></g>
+        </svg>
+      </div>
+      <div class="hero-float f1"><span class="ico">💅</span><span>Маникюр и педикюр</span></div>
+      <div class="hero-float f2"><span class="ico">👁</span><span>Ресницы · от 1300 ₽</span></div>
     </div>
   </div>
 </section>
-<div class="modal" id="m">
+
+<!-- ADVANTAGES -->
+<section class="adv">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Почему мы</span>
+      <h2 class="section-title">Ваш комфорт — <span>наш стандарт</span></h2>
+      <p class="section-sub">Мы собрали все направления красоты в одном месте: приходите за обновлением целиком и тратьте меньше времени на дорогу.</p>
+    </div>
+    <div class="adv-grid">
+      <article class="adv-card reveal"><div class="ico">✨</div><h3>Всё в одном месте</h3><p>Маникюр, волосы, брови, ресницы, массаж и визаж — без переездов между салонами.</p></article>
+      <article class="adv-card reveal"><div class="ico">🕒</div><h3>Удобная онлайн-запись</h3><p>Выберите услугу, дату и время в пару касаний. Мы подтвердим визит.</p></article>
+      <article class="adv-card reveal"><div class="ico">💎</div><h3>Прозрачные цены</h3><p>Стоимость услуг заранее: от 150 ₽ до 7000 ₽ за свадебный макияж.</p></article>
+      <article class="adv-card gold reveal"><div class="ico">🌿</div><h3>Бережный уход</h3><p>Работаем аккуратно и с вниманием к состоянию кожи, ногтей и волос.</p></article>
+      <article class="adv-card reveal"><div class="ico">📍</div><h3>Удобное расположение</h3><p>Новосибирск, ул. Одоевского, 1/8. Рядом — просто и быстро добраться.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Услуги</span>
+      <h2 class="section-title">Наши <span>услуги</span></h2>
+      <p class="section-sub">Выберите направление и запишитесь онлайн за минуту. Мастер подберёт процедуру под ваш запрос.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service s1 reveal">
+        <div class="num">01</div>
+        <h3>Маникюр и педикюр</h3>
+        <p>Аппаратный и классический маникюр, покрытие гель-лаком, уход за кутикулой и стопами.</p>
+        <button class="btn btn-sm" data-book="Маникюр и педикюр">Записаться</button>
+      </article>
+      <article class="service s2 reveal">
+        <div class="num">02</div>
+        <h3>Парикмахер</h3>
+        <p>Стрижки, укладки и окрашивание любой сложности. Сияющий цвет и здоровые волосы.</p>
+        <button class="btn btn-sm" data-book="Парикмахерская услуга">Записаться</button>
+      </article>
+      <article class="service s3 reveal">
+        <div class="num">03</div>
+        <h3>Наращивание ресниц</h3>
+        <p>Ламинирование и окрашивание ресниц для выразительного взгляда без туши.</p>
+        <button class="btn btn-sm" data-book="Ресницы">Записаться</button>
+      </article>
+      <article class="service s4 reveal">
+        <div class="num">04</div>
+        <h3>Брови и ламинирование</h3>
+        <p>Архитектура и окрашивание бровей, долговременная укладка, уходовые процедуры.</p>
+        <button class="btn btn-sm" data-book="Брови">Записаться</button>
+      </article>
+      <article class="service s5 reveal">
+        <div class="num">05</div>
+        <h3>Депиляция</h3>
+        <p>Бережное удаление нежелательных волосков. Комфортно и гладко.</p>
+        <button class="btn btn-sm" data-book="Депиляция">Записаться</button>
+      </article>
+      <article class="service s6 reveal">
+        <div class="num">06</div>
+        <h3>Массаж</h3>
+        <p>Расслабляющий и лечебный массаж для тела и лица. Восстановление энергии и тонуса.</p>
+        <button class="btn btn-sm" data-book="Массаж">Записаться</button>
+      </article>
+      <article class="service s7 reveal">
+        <div class="num">07</div>
+        <h3>Визаж</h3>
+        <p>Дневной, вечерний и свадебный макияж. Выезд мастера в адрес — по договорённости.</p>
+        <button class="btn btn-sm" data-book="Визаж">Записаться</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Портфолио</span>
+      <h2 class="section-title">Наши <span>работы</span></h2>
+      <p class="section-sub">Нажмите на карточку, чтобы рассмотреть работу крупно.</p>
+    </div>
+    <div class="filters reveal" role="tablist">
+      <button class="filter-btn active" data-filter="all">Все работы</button>
+      <button class="filter-btn" data-filter="nails">Маникюр</button>
+      <button class="filter-btn" data-filter="hair">Волосы и окрашивание</button>
+      <button class="filter-btn" data-filter="brows">Брови и ресницы</button>
+      <button class="filter-btn" data-filter="spa">Массаж и СПА</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- 1 nails -->
+      <figure class="gallery-item bg-1 reveal" data-cat="nails" tabindex="0" data-title="Маникюр с золотым акцентом" data-sub="Маникюр">
+        <div class="art bg-1">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <ellipse cx="150" cy="200" rx="120" ry="150" fill="url(#gGlow)" opacity=".35" class="breathe"/>
+            <g class="fl">
+              <path d="M70 120 Q70 84 100 84 Q122 84 122 120 L122 190 Q122 226 96 226 Q70 226 70 190 Z" fill="url(#gRose)" stroke="url(#gGold)" stroke-width="2.5"/>
+              <path d="M140 110 Q140 74 170 74 Q192 74 192 110 L192 186 Q192 222 166 222 Q140 222 140 186 Z" fill="url(#gRose)" stroke="url(#gGold)" stroke-width="2.5"/>
+              <path d="M210 130 Q210 98 234 98 Q254 98 254 130 L254 200 Q254 232 232 232 Q210 232 210 200 Z" fill="url(#gRose)" stroke="url(#gGold)" stroke-width="2.5"/>
+            </g>
+            <path class="draw" d="M82 118 Q92 104 110 110" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+            <path class="draw d2" d="M152 108 Q162 96 180 102" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+            <g class="fl2">
+              <rect x="70" y="270" width="160" height="74" rx="22" fill="#2A0418" opacity=".55"/>
+              <rect x="88" y="290" width="124" height="34" rx="10" fill="url(#gGold)"/>
+              <rect x="98" y="296" width="30" height="8" rx="4" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="tw"><path d="M240 320 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Маникюр с золотым акцентом</b><span>Маникюр</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 2 nails -->
+      <figure class="gallery-item bg-2 reveal" data-cat="nails" tabindex="0" data-title="Френч и гель-лак" data-sub="Маникюр">
+        <div class="art bg-2">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <path d="M30 300 Q150 250 270 300 L270 400 L30 400Z" fill="rgba(255,213,79,.12)" class="breathe"/>
+            <g class="fl">
+              <ellipse cx="90" cy="160" rx="34" ry="52" fill="url(#gWine)" stroke="url(#gGold)" stroke-width="2.5"/>
+              <ellipse cx="150" cy="140" rx="34" ry="54" fill="url(#gWine)" stroke="url(#gGold)" stroke-width="2.5"/>
+              <ellipse cx="210" cy="160" rx="34" ry="52" fill="url(#gWine)" stroke="url(#gGold)" stroke-width="2.5"/>
+            </g>
+            <path d="M62 178 Q90 200 118 178" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round" class="draw"/>
+            <path d="M122 166 Q150 188 178 166" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round" class="draw d2"/>
+            <path d="M182 178 Q210 200 238 178" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round" class="draw d3"/>
+            <g class="fl2">
+              <rect x="95" y="255" width="110" height="28" rx="14" fill="url(#gGold)" opacity=".9"/>
+              <rect x="95" y="300" width="110" height="28" rx="14" fill="#FFFFFF" opacity=".15"/>
+            </g>
+            <g class="tw d1"><path d="M240 280 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFE082"/></g>
+            <g class="tw d3"><path d="M60 250 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Френч с золотым блеском</b><span>Маникюр</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 3 hair -->
+      <figure class="gallery-item bg-3 reveal" data-cat="hair" tabindex="0" data-title="Локоны и тёплое окрашивание" data-sub="Волосы и окрашивание">
+        <div class="art bg-3">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <circle cx="150" cy="200" r="130" fill="url(#gGlow)" opacity=".4" class="breathe"/>
+            <g class="fl">
+              <path class="draw" d="M110 330 C70 290 100 240 140 252 C180 264 170 306 140 298 C118 292 128 268 146 274" fill="none" stroke="url(#gGold)" stroke-width="18" stroke-linecap="round"/>
+              <path class="draw d2" d="M190 330 C230 290 200 240 160 252 C120 264 130 306 160 298 C182 292 172 268 154 274" fill="none" stroke="url(#gGold)" stroke-width="18" stroke-linecap="round"/>
+            </g>
+            <path class="draw d3" d="M150 110 C120 150 180 170 150 210 C126 244 170 262 150 300" fill="none" stroke="url(#gGold)" stroke-width="12" stroke-linecap="round"/>
+            <path class="draw d2" d="M150 110 C120 150 180 170 150 210 C126 244 170 262 150 300" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round" transform="translate(-4 0)"/>
+            <g class="tw"><path d="M250 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+            <g class="tw d2"><path d="M70 150 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFE082"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Локоны и тёплое окрашивание</b><span>Волосы и окрашивание</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 4 hair -->
+      <figure class="gallery-item bg-4 reveal" data-cat="hair" tabindex="0" data-title="Блонд-балаяж с золотом" data-sub="Волосы и окрашивание">
+        <div class="art bg-4">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <g class="fl2">
+              <path d="M90 60 C120 150 60 240 110 340" fill="none" stroke="url(#gGold)" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+              <path d="M150 50 C180 150 130 250 170 350" fill="none" stroke="url(#gGold)" stroke-width="16" stroke-linecap="round" opacity=".7"/>
+              <path d="M210 60 C240 160 190 250 220 340" fill="none" stroke="url(#gGold)" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+            </g>
+            <path class="draw" d="M96 90 C124 170 84 250 118 330" fill="none" stroke="#FFF8E1" stroke-opacity=".7" stroke-width="3"/>
+            <path class="draw d2" d="M216 90 C244 170 204 250 238 330" fill="none" stroke="#FFF8E1" stroke-opacity=".7" stroke-width="3"/>
+            <path d="M40 360 Q150 330 260 360 L260 400 L40 400Z" fill="rgba(255,213,79,.18)" class="breathe"/>
+            <g class="tw d1"><path d="M200 200 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Блонд-балаяж с золотом</b><span>Волосы и окрашивание</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 5 brows & lashes -->
+      <figure class="gallery-item bg-5 reveal" data-cat="brows" tabindex="0" data-title="Ресницы — эффект объёма" data-sub="Брови и ресницы">
+        <div class="art bg-5">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <ellipse cx="150" cy="210" rx="110" ry="60" fill="url(#gWine)" opacity=".55" class="breathe"/>
+            <g class="fl">
+              <path d="M70 200 Q150 120 230 200" fill="none" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round" class="draw"/>
+              <path d="M90 210 L62 150 M110 200 L96 136 M130 196 L126 128 M150 194 L150 124 M170 196 L176 128 M190 200 L204 136 M210 210 L238 150" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round" class="draw d2"/>
+            </g>
+            <g class="fl2">
+              <path d="M70 290 Q150 230 230 290" fill="none" stroke="#2A0418" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+              <path d="M90 296 L66 344 M116 292 L104 344 M150 288 L150 340 M184 292 L196 344 M210 296 L234 344" stroke="#2A0418" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <g class="tw"><path d="M150 60 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Ресницы — эффект объёма</b><span>Брови и ресницы</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 6 brows -->
+      <figure class="gallery-item bg-6 reveal" data-cat="brows" tabindex="0" data-title="Архитектура бровей" data-sub="Брови и ресницы">
+        <div class="art bg-6">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <g class="fl">
+              <path class="draw" d="M70 170 Q110 120 150 150 Q190 120 230 170" fill="none" stroke="url(#gGold)" stroke-width="14" stroke-linecap="round"/>
+              <path class="draw d2" d="M70 170 Q110 120 150 150 Q190 120 230 170" fill="none" stroke="#FFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" transform="translate(0 -4)"/>
+            </g>
+            <g class="fl2">
+              <path class="draw d3" d="M70 250 Q110 200 150 230 Q190 200 230 250" fill="none" stroke="#2A0418" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
+            </g>
+            <path d="M40 330 Q150 300 260 330" stroke="url(#gGold)" stroke-width="1.5" fill="none" opacity=".7" class="breathe"/>
+            <g class="tw d2"><path d="M240 90 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Архитектура бровей</b><span>Брови и ресницы</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 7 spa -->
+      <figure class="gallery-item bg-7 reveal" data-cat="spa" tabindex="0" data-title="Камни и релакс-массаж" data-sub="Массаж и СПА">
+        <div class="art bg-7">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <ellipse cx="150" cy="130" rx="110" ry="50" fill="url(#gGlow)" opacity=".35" class="breathe"/>
+            <g class="fl">
+              <path d="M150 120 C110 100 84 140 110 170 C130 190 150 150 150 120Z" fill="url(#gLeaf)" opacity=".9"/>
+              <path d="M150 120 C190 100 216 140 190 170 C170 190 150 150 150 120Z" fill="url(#gLeaf)" opacity=".9"/>
+            </g>
+            <g class="breathe">
+              <ellipse cx="150" cy="290" rx="78" ry="26" fill="url(#gStone)"/>
+              <ellipse cx="150" cy="262" rx="60" ry="20" fill="url(#gStone)"/>
+              <ellipse cx="150" cy="240" rx="40" ry="14" fill="url(#gStone)"/>
+            </g>
+            <path d="M70 340 Q110 330 150 340 T230 340" fill="none" stroke="#FFF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" class="fl2"/>
+            <path d="M90 362 Q120 354 150 362 T210 362" fill="none" stroke="url(#gGold)" stroke-width="2.5" stroke-linecap="round" class="fl"/>
+            <g class="tw"><path d="M220 230 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Камни и релакс-массаж</b><span>Массаж и СПА</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+      <!-- 8 spa -->
+      <figure class="gallery-item bg-8 reveal" data-cat="spa" tabindex="0" data-title="Масло и ароматерапия" data-sub="Массаж и СПА">
+        <div class="art bg-8">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+            <circle cx="150" cy="200" r="120" fill="url(#gGlow)" opacity=".22" class="breathe"/>
+            <g class="fl">
+              <rect x="112" y="150" width="76" height="120" rx="20" fill="url(#gGold)" stroke="#FFF" stroke-opacity=".5" stroke-width="2"/>
+              <rect x="134" y="118" width="32" height="36" rx="6" fill="url(#gWine)" stroke="url(#gGold)" stroke-width="2"/>
+              <rect x="124" y="178" width="18" height="60" rx="8" fill="#FFF" opacity=".35"/>
+            </g>
+            <g class="fl2">
+              <path d="M210 290 C200 270 230 262 226 240 C222 226 250 226 246 252 C244 268 240 290 210 290Z" fill="url(#gLeaf)" opacity=".9"/>
+              <path d="M70 300 C60 280 90 272 86 250 C82 236 110 236 106 262 C104 278 100 300 70 300Z" fill="url(#gLeaf)" opacity=".7"/>
+            </g>
+            <path class="draw" d="M60 340 Q150 320 240 340" fill="none" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/>
+            <g class="tw d1"><path d="M240 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFF3C4"/></g>
+            <g class="tw d3"><path d="M70 110 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFE082"/></g>
+          </svg>
+        </div>
+        <div class="overlay"><b>Масло и ароматерапия</b><span>Массаж и СПА</span></div>
+        <span class="zoom">＋</span>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="container contacts-grid">
+    <div class="reveal">
+      <span class="section-tag">Контакты</span>
+      <h2 class="section-title">Приходите <span>в гости</span></h2>
+      <p class="section-sub" style="margin-bottom:34px">Ждём вас в салоне «ВикСония» в Новосибирске. Запишитесь онлайн или позвоните — подскажем свободное время.</p>
+      <div class="info-list">
+        <div class="info-item"><div class="ico">📞</div><div><h4>Телефон</h4><a href="tel:+79930078332">+7 (993) 007-83-32</a></div></div>
+        <div class="info-item"><div class="ico">📍</div><div><h4>Адрес</h4><p>г. Новосибирск, ул. Одоевского, 1/8</p></div></div>
+        <div class="info-item"><div class="ico">💬</div><div><h4>ВКонтакте</h4><a href="https://vk.ru/viksonija" target="_blank" rel="noopener">vk.ru/viksonija</a></div></div>
+      </div>
+      <button class="btn" style="margin-top:30px" data-book="">Записаться онлайн</button>
+    </div>
+    <div class="map-box reveal">
+      <iframe src="https://yandex.ru/map-widget/v1/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9E%D0%B4%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%201%2F8&z=16" title="Карта: ВикСония на ул. Одоевского, 1/8" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h4>ВикСония</h4>
+      <p>Салон красоты в Новосибирске: маникюр, парикмахерская, ресницы, брови, депиляция, массаж и визаж.</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <a href="tel:+79930078332">+7 (993) 007-83-32</a>
+      <p>г. Новосибирск, ул. Одоевского, 1/8</p>
+      <a href="https://vk.ru/viksonija" target="_blank" rel="noopener">ВКонтакте</a>
+    </div>
+    <div>
+      <h4>Навигация</h4>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Наши работы</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 Салон красоты «ВикСония». Все права защищены.</div>
+</footer>
+
+<!-- Floating contact button -->
+<a class="fab" href="tel:+79930078332" aria-label="Позвонить в салон">
+  <span class="fab-ico">📞</span><span class="fab-text">Позвонить</span>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Назад">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Вперёд">›</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
-    <span class="close" onclick="closeM()">×</span>
-    <h3 id="mt" style="color:#ad1457;margin-bottom:10px">Онлайн-запись</h3>
-    <input id="un" placeholder="Ваше имя">
-    <input id="up" placeholder="Ваш телефон (+7...)">
-    <button class="btn" style="width:100%" onclick="sendM()">Отправить заявку</button>
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <h3 id="modalTitle">Онлайн-запись</h3>
+      <p>Оставьте контакты — мы подтвердим время визита.</p>
+    </div>
+    <form class="booking-form" id="bookingForm" novalidate>
+      <div class="field">
+        <label for="fService">Услуга</label>
+        <select id="fService" name="service" required>
+          <option value="">Выберите услугу</option>
+          <option>Маникюр и педикюр</option>
+          <option>Парикмахерская услуга</option>
+          <option>Наращивание ресниц</option>
+          <option>Брови и ламинирование</option>
+          <option>Депиляция</option>
+          <option>Массаж</option>
+          <option>Визаж</option>
+        </select>
+        <div class="err">Выберите услугу</div>
+      </div>
+      <div class="field">
+        <label for="fName">Имя</label>
+        <input id="fName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+        <div class="err">Введите имя</div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fPhone">Телефон</label>
+          <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+          <div class="err">Введите корректный телефон</div>
+        </div>
+        <div class="field">
+          <label for="fDate">Дата</label>
+          <input id="fDate" name="date" type="date" required>
+          <div class="err">Выберите дату</div>
+        </div>
+      </div>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <div class="success" id="successBox">
+      <div class="check">✓</div>
+      <h3>Заявка принята!</h3>
+      <p>Спасибо! Мы свяжемся с вами для подтверждения записи. Быстрее всего — напишите нам во ВКонтакте или позвоните.</p>
+      <div class="btns">
+        <a class="btn btn-vk btn-sm" href="https://vk.ru/viksonija" target="_blank" rel="noopener">Написать в VK</a>
+        <a class="btn btn-sm" href="tel:+79930078332">+7 (993) 007-83-32</a>
+      </div>
+    </div>
   </div>
 </div>
+
 <script>
-function openM(t){document.getElementById('mt').innerText=t;document.getElementById('m').style.display='flex'}
-function closeM(){document.getElementById('m').style.display='none'}
-function sendM(){alert('Спасибо! Ваша заявка принята, администратор свяжется с вами в ближайшее время.');window.open('https://vk.ru','_blank');closeM()}
+(function(){
+  // Header scroll state
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mm = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = !mm.classList.contains('open');
+    mm.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+  });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mm.classList.remove('open'); burger.classList.remove('open');
+  }));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Gallery filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = Array.from(document.querySelectorAll('.gallery-item'));
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    let delay = 0;
+    items.forEach(it => {
+      const show = f === 'all' || it.dataset.cat === f;
+      it.classList.remove('appear');
+      it.classList.toggle('hide', !show);
+      if (show) {
+        void it.offsetWidth;
+        it.style.animationDelay = (delay++ * 60) + 'ms';
+        it.classList.add('appear');
+      }
+    });
+  }));
+
+  // Lightbox (renders the same SVG artwork enlarged; no external images)
+  const lb = document.getElementById('lightbox');
+  const lbStage = document.getElementById('lbStage');
+  const lbCounter = document.getElementById('lbCounter');
+  let visible = items.slice();
+  let idx = 0;
+  let lastFocus = null;
+  function visibleItems(){ return items.filter(it => !it.classList.contains('hide')); }
+  function render(){
+    const it = visible[idx];
+    const artEl = it.querySelector('.art');
+    const bgClass = Array.from(artEl.classList).find(c => /^bg-/.test(c));
+    lbStage.className = 'lb-stage art ' + bgClass;
+    lbStage.innerHTML = artEl.querySelector('svg').outerHTML;
+    lbStage.setAttribute('aria-label', it.dataset.title || '');
+    lbCounter.innerHTML = (idx+1) + ' / ' + visible.length + '<br><span style="color:#fff;font-weight:600;font-size:.9rem">' + (it.dataset.title||'') + '</span>';
+  }
+  function openLB(i){
+    visible = visibleItems();
+    idx = visible.indexOf(items[i]);
+    if (idx < 0) idx = 0;
+    lastFocus = document.activeElement;
+    render();
+    lb.classList.add('open');
+    document.getElementById('lbClose').focus();
+  }
+  function closeLB(){ lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  function step(d){ visible = visibleItems(); idx = (idx + d + visible.length) % visible.length; render(); }
+  items.forEach((it, i) => {
+    it.addEventListener('click', () => openLB(i));
+    it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLB(i); } });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLB);
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); step(1); });
+  lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLB();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  // Booking modal
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('bookingForm');
+  const successBox = document.getElementById('successBox');
+  const fService = document.getElementById('fService');
+  const fPhone = document.getElementById('fPhone');
+  const fDate = document.getElementById('fDate');
+  const fName = document.getElementById('fName');
+  let modalFocus = null;
+  function openModal(service){
+    modalFocus = document.activeElement;
+    if (service) {
+      const opt = Array.from(fService.options).find(o => o.value === service || o.text === service);
+      if (opt) fService.value = opt.value;
+    }
+    form.style.display = '';
+    successBox.classList.remove('show');
+    modal.classList.add('open');
+    setTimeout(() => fName.focus(), 300);
+  }
+  function closeModal(){ modal.classList.remove('open'); if (modalFocus) modalFocus.focus(); }
+  document.querySelectorAll('[data-book]').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn.dataset.book || ''));
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  // Phone mask
+  fPhone.addEventListener('input', () => {
+    let d = fPhone.value.replace(/\D/g, '');
+    if (d.startsWith('8')) d = '7' + d.slice(1);
+    if (!d.startsWith('7') && d.length) d = '7' + d;
+    d = d.slice(0, 11);
+    let out = '+7';
+    if (d.length > 1) out += ' (' + d.slice(1, 4);
+    if (d.length >= 4) out += ') ' + d.slice(4, 7);
+    if (d.length >= 7) out += '-' + d.slice(7, 9);
+    if (d.length >= 9) out += '-' + d.slice(9, 11);
+    fPhone.value = d.length ? out : '';
+  });
+
+  // Validation
+  function setErr(input, ok){
+    const err = input.parentElement.querySelector('.err');
+    input.classList.toggle('invalid', !ok);
+    if (err) err.classList.toggle('show', !ok);
+    return ok;
+  }
+  [fService, fName, fPhone, fDate].forEach(inp => {
+    inp.addEventListener('input', () => inp.classList.contains('invalid') && validateField(inp));
+    inp.addEventListener('change', () => inp.classList.contains('invalid') && validateField(inp));
+  });
+  function validateField(inp){
+    if (inp === fService) return setErr(inp, !!inp.value);
+    if (inp === fName) return setErr(inp, inp.value.trim().length >= 2);
+    if (inp === fPhone) return setErr(inp, fPhone.value.replace(/\D/g,'').length === 11);
+    if (inp === fDate) return setErr(inp, !!inp.value);
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = [fService, fName, fPhone, fDate].map(validateField).every(Boolean);
+    if (!ok) {
+      const firstBad = [fService, fName, fPhone, fDate].find(i => i.classList.contains('invalid'));
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    form.style.display = 'none';
+    successBox.classList.add('show');
+  });
+  // Min date = today
+  const today = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  fDate.min = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
+})();
 </script>
 </body>
 </html>
