@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВикСония — Салон красоты в Новосибирске</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:#fff5f8;color:#2b0918;line-height:1.5}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(233,30,99,.12)}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;background:linear-gradient(45deg,#d81b60,#ff1744);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn{background:linear-gradient(135deg,#ff1744,#d81b60);color:#fff;padding:12px 24px;border-radius:50px;font-weight:700;border:none;cursor:pointer;display:inline-block;box-shadow:0 8px 20px rgba(233,30,99,.35);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(233,30,99,.5)}
+.hero{background:linear-gradient(135deg,#6a0538 0%,#c2185b 55%,#ff1744 100%);color:#fff;padding:70px 5%;text-align:center;border-radius:0 0 36px 36px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,54px);margin-bottom:16px}
+.hero p{max-width:650px;margin:0 auto 28px;font-size:17px;opacity:.95}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-light{background:#fff;color:#c2185b}
+section{padding:56px 5%;max-width:1160px;margin:0 auto}
+h2{font-family:'Playfair Display',serif;font-size:34px;text-align:center;margin-bottom:32px;color:#6a0538}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(106,5,56,.08);border-top:5px solid #e91e63;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-size:20px;color:#ad1457;margin-bottom:10px}
+.card ul{list-style:none;margin:12px 0 18px;font-size:14px}
+.card li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #f8bbd0}
+.card li b{color:#d81b60;white-space:nowrap;margin-left:8px}
+.contacts{background:linear-gradient(135deg,#4a0426,#880e4f);color:#fff;border-radius:28px;padding:40px 6%;text-align:center}
+.contacts h2{color:#fff}
+.contacts p{margin:10px 0;font-size:17px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;padding:28px;border-radius:24px;max-width:400px;width:100%;position:relative}
+.modal-box input,.modal-box select{width:100%;padding:12px;margin:8px 0 14px;border:2px solid #f8bbd0;border-radius:12px;font-family:inherit}
+.close{position:absolute;top:14px;right:18px;font-size:24px;cursor:pointer;color:#ad1457}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ВикСония</div>
+  <div style="display:flex;gap:14px;align-items:center">
+    <a href="tel:+79930078332" style="font-weight:700;color:#ad1457">+7 (993) 007-83-32</a>
+    <button class="btn" onclick="openM('Онлайн-запись')">Записаться</button>
+  </div>
+</header>
+<div class="hero">
+  <h1>Салон красоты «ВикСония»</h1>
+  <p>Уход за собой на высшем уровне в Новосибирске. Пространство, где красота встречает искусство, а забота о себе становится настоящим ритуалом.</p>
+  <div class="hero-btns">
+    <button class="btn btn-light" onclick="openM('Онлайн-запись')">Записаться онлайн</button>
+    <a href="https://vk.ru" target="_blank" class="btn">Написать в ВК</a>
+  </div>
+</div>
+<section>
+  <h2>Услуги и прайс-лист</h2>
+  <div class="grid">
+    <div class="card"><div><h3>Брови и ресницы</h3><ul>
+      <li><span>Архитектура и окрашивание</span><b>1 400 ₽</b></li>
+      <li><span>Коррекция бровей</span><b>400 ₽</b></li>
+      <li><span>Долговременная укладка</span><b>1 500 ₽</b></li>
+      <li><span>Ламинирование ресниц</span><b>1 300 ₽</b></li>
+      <li><span>Окрашивание ресниц</span><b>500 ₽</b></li>
+      <li><span>Наращивание ресниц</span><b>по прайсу</b></li>
+    </ul></div><button class="btn" onclick="openM('Брови и ресницы')">Записаться</button></div>
+    <div class="card"><div><h3>Маникюр и парикмахер</h3><ul>
+      <li><span>Маникюр и покрытие</span><b>по прайсу</b></li>
+      <li><span>Креативный дизайн ногтей</span><b>по прайсу</b></li>
+      <li><span>Женские и мужские стрижки</span><b>по прайсу</b></li>
+      <li><span>Сложное окрашивание</span><b>по прайсу</b></li>
+      <li><span>Мелирование и укладки</span><b>по прайсу</b></li>
+    </ul></div><button class="btn" onclick="openM('Маникюр и волосы')">Записаться</button></div>
+    <div class="card"><div><h3>Визаж и депиляция</h3><ul>
+      <li><span>Дневной / экспресс макияж</span><b>2 400 ₽</b></li>
+      <li><span>Вечерний макияж</span><b>3 700 ₽</b></li>
+      <li><span>Свадебный макияж</span><b>7 000 ₽</b></li>
+      <li><span>Шугаринг и воск</span><b>по прайсу</b></li>
+      <li><span>Лазерная эпиляция</span><b>по прайсу</b></li>
+    </ul></div><button class="btn" onclick="openM('Визаж / Депиляция')">Записаться</button></div>
+    <div class="card"><div><h3>Массаж и СПА</h3><ul>
+      <li><span>Карамельный / скраб (1 зона)</span><b>1 000 ₽</b></li>
+      <li><span>Спина и голова</span><b>2 000 ₽</b></li>
+      <li><span>Расслабляющий / антицеллюл.</span><b>2 500 ₽</b></li>
+      <li><span>Скульптурный / всё тело</span><b>3 000 ₽</b></li>
+      <li><span>Обертывания</span><b>от 2 000 ₽</b></li>
+      <li><span>Полная СПА-программа</span><b>6 000 ₽</b></li>
+    </ul></div><button class="btn" onclick="openM('Массаж и СПА')">Записаться</button></div>
+  </div>
+</section>
+<section>
+  <div class="contacts">
+    <h2>Ждём вас в гости</h2>
+    <p>📍 г. Новосибирск, ул. Одоевского, д. 1/8</p>
+    <p>📞 <a href="tel:+79930078332"><b>+7 (993) 007-83-32</b></a></p>
+    <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="https://vk.ru" target="_blank" class="btn btn-light">Группа ВКонтакте</a>
+      <button class="btn" onclick="openM('Запись с сайта')">Оставить заявку</button>
+    </div>
+  </div>
+</section>
+<div class="modal" id="m">
+  <div class="modal-box">
+    <span class="close" onclick="closeM()">×</span>
+    <h3 id="mt" style="color:#ad1457;margin-bottom:10px">Онлайн-запись</h3>
+    <input id="un" placeholder="Ваше имя">
+    <input id="up" placeholder="Ваш телефон (+7...)">
+    <button class="btn" style="width:100%" onclick="sendM()">Отправить заявку</button>
+  </div>
+</div>
+<script>
+function openM(t){document.getElementById('mt').innerText=t;document.getElementById('m').style.display='flex'}
+function closeM(){document.getElementById('m').style.display='none'}
+function sendM(){alert('Спасибо! Ваша заявка принята, администратор свяжется с вами в ближайшее время.');window.open('https://vk.ru','_blank');closeM()}
+</script>
+</body>
+</html>
