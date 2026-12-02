@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Салон красоты «ВикСониЯ» — Новосибирск</title>
-<meta name="description" content="Салон красоты ВикСониЯ в Новосибирске: маникюр и педикюр, парикмахер-универсал, депиляция, визаж и СПА-программы. Запишитесь онлайн!">
+<meta name="description" content="Салон красоты ВикСониЯ в Новосибирске: маникюр, парикмахер, брови и ресницы, массаж, СПА, визаж, депиляция. Цены и онлайн-запись!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -400,6 +400,23 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
+.btn-lg{padding:20px 40px;font-size:1.1rem}
+.price{background:linear-gradient(180deg,#fff 0%,#F8F5FC 100%)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.price-card{background:#fff;border-radius:26px;padding:32px 30px 26px;box-shadow:0 18px 40px rgba(74,20,140,.10);border:1px solid #EBDDF7;position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#4A148C,#9C27B0,#E0A526)}
+.price-card.wide{grid-column:1/-1}
+.price-card h3{font-size:1.5rem;color:#4A148C;margin-bottom:6px}
+.price-card .pc-sub{font-size:.9rem;color:#7a5a92;margin-bottom:14px}
+.price-list{list-style:none}
+.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dashed #E1C8F2}
+.price-list li:last-child{border-bottom:none}
+.price-list .nm{font-weight:600;color:var(--ink);font-size:.97rem}
+.price-list .nm small{display:block;color:#7a5a92;font-size:.8rem;font-weight:500}
+.price-list .pr{white-space:nowrap;font-weight:800;color:#4A148C;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.chips span{padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#F3E5F5,#FFF7E0);color:#4A148C;font-weight:700;font-size:.9rem;border:1px solid #E1C8F2}
+.price-note{margin-top:18px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#F8F5FC,#FFF7E0);color:#4A2A63;font-size:.92rem;font-weight:700;border-left:4px solid #E0A526}
 /* Responsive */
 @media (max-width:1024px){
   .menu{gap:20px}
@@ -473,7 +490,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
       <div class="logo-text">ВикСониЯ<small>Салон красоты · Новосибирск</small></div>
     </a>
     <ul class="menu">
-      <li><a href="#services">Услуги</a></li>
+      <li><a href="#price">Прайс</a></li><li><a href="#services">Услуги</a></li>
       <li><a href="#gallery">Наши работы</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
@@ -485,6 +502,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu">
+  <a href="#price">Прайс</a>
   <a href="#services">Услуги</a>
   <a href="#gallery">Наши работы</a>
   <a href="#contacts">Контакты</a>
@@ -497,10 +515,11 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
     <div class="reveal">
       <span class="hero-badge"><i></i> Запись открыта · Новосибирск</span>
       <h1>Красота, которая <em>раскрывает</em> вас</h1>
-      <p class="lead">Маникюр и педикюр, парикмахер-универсал, депиляция, визаж и СПА-программы в салоне «ВикСониЯ». Бережный сервис, аккуратный результат и уютная атмосфера.</p>
+      <p class="lead">Маникюр и педикюр, парикмахер-универсал, брови и ресницы, массаж, СПА, визаж и депиляция в салоне «ВикСониЯ». Бережный сервис, аккуратный результат и уютная атмосфера.</p>
       <div class="hero-actions">
-        <button class="btn btn-light" data-book="">Записаться онлайн</button>
-        <a class="btn btn-outline" href="#services">Смотреть услуги</a>
+        <a class="btn btn-light btn-lg" href="#price">Смотреть прайс и услуги</a>
+        <a class="btn btn-lg" href="#gallery">Наши работы</a>
+        <button class="btn btn-outline btn-lg" data-book="">Записаться онлайн</button>
       </div>
       <div class="hero-stats">
         <div><strong>7</strong><span>направлений красоты</span></div>
@@ -559,7 +578,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
       <p class="section-sub">Мы собрали все направления красоты в одном месте: приходите за обновлением целиком и тратьте меньше времени на дорогу.</p>
     </div>
     <div class="adv-grid">
-      <article class="adv-card reveal"><div class="ico">✨</div><h3>Всё в одном месте</h3><p>Маникюр, парикмахерская, депиляция, визаж и СПА — без переездов между салонами.</p></article>
+      <article class="adv-card reveal"><div class="ico">✨</div><h3>Всё в одном месте</h3><p>Маникюр, парикмахерская, брови и ресницы, массаж, СПА, визаж — без переездов между салонами.</p></article>
       <article class="adv-card reveal"><div class="ico">🕒</div><h3>Удобная онлайн-запись</h3><p>Выберите услугу, дату и время в пару касаний. Мы подтвердим визит.</p></article>
       <article class="adv-card reveal"><div class="ico">💎</div><h3>Прозрачные цены</h3><p>Стоимость услуг заранее: от 150 ₽ до 7000 ₽ за свадебный макияж.</p></article>
       <article class="adv-card gold reveal"><div class="ico">🌿</div><h3>Бережный уход</h3><p>Работаем аккуратно и с вниманием к состоянию кожи, ногтей и волос.</p></article>
@@ -574,37 +593,54 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
     <div class="section-head reveal">
       <span class="section-tag">Услуги</span>
       <h2 class="section-title">Наши <span>услуги</span></h2>
-      <p class="section-sub">Выберите направление и запишитесь онлайн за минуту. Мастер подберёт процедуру под ваш запрос.</p>
+      <p class="section-sub">Выберите направление, посмотрите цены в прайсе и запишитесь онлайн за минуту.</p>
     </div>
     <div class="services-grid">
       <article class="service s1 reveal">
         <div class="num">01</div>
         <h3>Маникюр и педикюр</h3>
-        <p>Маникюр, педикюр, покрытие гель-лаком и дизайн ногтей.</p>
+        <p>Маникюр, педикюр, покрытие и дизайн ногтей.</p>
         <button class="btn btn-sm" data-book="Маникюр и педикюр">Записаться</button>
       </article>
       <article class="service s2 reveal">
         <div class="num">02</div>
-        <h3>Парикмахер-универсал и сложное окрашивание</h3>
-        <p>Стрижки, укладки, уход и сложное окрашивание волос.</p>
+        <h3>Парикмахер-универсал</h3>
+        <p>Женские и мужские стрижки, укладки, сложное окрашивание и мелирование.</p>
         <button class="btn btn-sm" data-book="Парикмахер-универсал и сложное окрашивание">Записаться</button>
       </article>
-      <article class="service s5 reveal">
+      <article class="service s3 reveal">
         <div class="num">03</div>
+        <h3>Брови и ресницы</h3>
+        <p>Архитектура и окрашивание бровей, ламинирование и окрашивание ресниц.</p>
+        <button class="btn btn-sm" data-book="Брови и ресницы">Записаться</button>
+      </article>
+      <article class="service s5 reveal">
+        <div class="num">04</div>
         <h3>Депиляция</h3>
         <p>Бережное удаление нежелательных волосков. Комфортно и гладко.</p>
         <button class="btn btn-sm" data-book="Депиляция">Записаться</button>
       </article>
+      <article class="service s6 reveal">
+        <div class="num">05</div>
+        <h3>Визаж</h3>
+        <p>Дневной, вечерний и свадебный макияж. Возможен выезд мастера.</p>
+        <button class="btn btn-sm" data-book="Визаж">Записаться</button>
+      </article>
+      <article class="service s4 reveal">
+        <div class="num">06</div>
+        <h3>Массаж</h3>
+        <p>Аппаратный и ручной: расслабляющий, антицеллюлитный, скульптурный, вакуумный, стоун-массаж.</p>
+        <button class="btn btn-sm" data-book="Массаж">Записаться</button>
+      </article>
       <article class="service s7 reveal">
-        <div class="num">04</div>
-        <h3>Визаж и СПА-программы</h3>
-        <p>Дневной, вечерний и свадебный макияж, а также СПА-программы.</p>
-        <button class="btn btn-sm" data-book="Визаж и СПА-программы">Записаться</button>
+        <div class="num">07</div>
+        <h3>СПА-программы</h3>
+        <p>Обертывания, фито-солевые процедуры и полные СПА-программы.</p>
+        <button class="btn btn-sm" data-book="СПА-программы">Записаться</button>
       </article>
     </div>
   </div>
 </section>
-
 <!-- GALLERY -->
 <section class="gallery" id="gallery">
   <div class="container">
@@ -793,6 +829,77 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
   </div>
 </section>
 
+<!-- PRICE -->
+<section class="price" id="price">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Прайс-лист</span>
+      <h2 class="section-title">Цены в салоне <span>ВикСониЯ</span></h2>
+      <p class="section-sub">Актуальные стоимости услуг. Точную стоимость уточняйте при записи.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <h3>Брови и ресницы</h3>
+        <ul class="price-list">
+          <li><span class="nm">Архитектура и окрашивание бровей</span><b class="pr">1 400 ₽</b></li>
+          <li><span class="nm">Коррекция без окрашивания</span><b class="pr">400 ₽</b></li>
+          <li><span class="nm">Долговременная укладка бровей</span><b class="pr">1 500 ₽</b></li>
+          <li><span class="nm">Уходовая процедура</span><b class="pr">400 ₽</b></li>
+          <li><span class="nm">Ламинирование ресниц</span><b class="pr">1 300 ₽</b></li>
+          <li><span class="nm">Окрашивание ресниц</span><b class="pr">500 ₽</b></li>
+          <li><span class="nm">Удаление волосков над верхней губой</span><b class="pr">от 150 ₽</b></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Визаж</h3>
+        <ul class="price-list">
+          <li><span class="nm">Дневной / экспресс макияж</span><b class="pr">2 400 ₽</b></li>
+          <li><span class="nm">Вечерний / праздничный макияж</span><b class="pr">3 700 ₽</b></li>
+          <li><span class="nm">Свадебный макияж<small>возможен выезд</small></span><b class="pr">7 000 ₽</b></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Массаж</h3>
+        <div class="pc-sub">Аппаратный и ручной массаж</div>
+        <ul class="price-list">
+          <li><span class="nm">Массаж спины и головы</span><b class="pr">2 000 ₽</b></li>
+          <li><span class="nm">Расслабляющий массаж тела</span><b class="pr">2 500 ₽</b></li>
+          <li><span class="nm">Карамельный массаж<small>1 зона / всё тело</small></span><b class="pr">1 000 ₽ / 3 000 ₽</b></li>
+          <li><span class="nm">Массаж по скрабу<small>1 зона / всё тело</small></span><b class="pr">1 000 ₽ / 3 000 ₽</b></li>
+          <li><span class="nm">Вибромассаж<small>60 мин</small></span><b class="pr">2 500 ₽</b></li>
+          <li><span class="nm">Вакуумный массаж<small>30 мин</small></span><b class="pr">1 500 ₽</b></li>
+          <li><span class="nm">Антицеллюлитный массаж</span><b class="pr">2 500 ₽</b></li>
+          <li><span class="nm">Скульптурный массаж</span><b class="pr">3 000 ₽</b></li>
+          <li><span class="nm">Стоун-массаж</span><b class="pr">2 500 ₽</b></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>СПА-программы</h3>
+        <ul class="price-list">
+          <li><span class="nm">Обертывание<small>дренажное, крио, шоколадное</small></span><b class="pr">2 000 ₽</b></li>
+          <li><span class="nm">Фито-солевое обертывание<small>3 зоны / тотал</small></span><b class="pr">3 000 ₽ / 3 500 ₽</b></li>
+          <li><span class="nm">Очищение + карамельный массаж + обертывание</span><b class="pr">4 500 ₽</b></li>
+          <li><span class="nm">Фито-солевое обертывание + вибромассаж</span><b class="pr">5 000 ₽</b></li>
+          <li><span class="nm">Полная СПА-программа</span><b class="pr">6 000 ₽</b></li>
+        </ul>
+      </div>
+
+      <div class="price-card wide reveal">
+        <h3>Маникюр, педикюр и парикмахер-универсал</h3>
+        <div class="pc-sub">Перечень услуг</div>
+        <div class="chips">
+          <span>Маникюр</span><span>Педикюр</span><span>Дизайн ногтей</span><span>Женские стрижки</span><span>Мужские стрижки</span><span>Сложное окрашивание</span><span>Мелирование</span><span>Укладки</span><span>Депиляция</span>
+        </div>
+        <div class="price-note">Стоимость этих услуг уточняйте при записи / по прайсу мастера.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
 <!-- CONTACTS -->
 <section class="contacts" id="contacts">
   <div class="container contacts-grid">
@@ -818,7 +925,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
   <div class="container footer-grid">
     <div>
       <h4>ВикСониЯ</h4>
-      <p>Салон красоты в Новосибирске: маникюр и педикюр, парикмахер-универсал, депиляция, визаж и СПА-программы.</p>
+      <p>Салон красоты в Новосибирске: маникюр, парикмахер, брови и ресницы, массаж, СПА, визаж, депиляция.</p>
     </div>
     <div>
       <h4>Контакты</h4>
@@ -828,7 +935,8 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
     </div>
     <div>
       <h4>Навигация</h4>
-      <a href="#services">Услуги</a>
+      <a href="#price">Прайс</a>
+  <a href="#services">Услуги</a>
       <a href="#gallery">Наши работы</a>
       <a href="#contacts">Контакты</a>
     </div>
@@ -865,8 +973,11 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
           <option value="">Выберите услугу</option>
           <option>Маникюр и педикюр</option>
           <option>Парикмахер-универсал и сложное окрашивание</option>
+          <option>Брови и ресницы</option>
           <option>Депиляция</option>
-          <option>Визаж и СПА-программы</option>
+          <option>Визаж</option>
+          <option>Массаж</option>
+          <option>СПА-программы</option>
         </select>
         <div class="err">Выберите услугу</div>
       </div>
