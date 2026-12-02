@@ -414,6 +414,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
 .price-list .nm{font-weight:600;color:var(--ink);font-size:.97rem}
 .price-list .nm small{display:block;color:#7a5a92;font-size:.8rem;font-weight:500}
 .price-list .pr{white-space:nowrap;font-weight:800;color:#4A148C;font-size:1rem}
+.price-list .pr.txt{white-space:normal;text-align:right;font-size:.82rem;font-weight:700;color:#7a5a92;max-width:150px;line-height:1.3}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .chips span{padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#F3E5F5,#FFF7E0);color:#4A148C;font-weight:700;font-size:.9rem;border:1px solid #E1C8F2}
 .price-note{margin-top:18px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#F8F5FC,#FFF7E0);color:#4A2A63;font-size:.92rem;font-weight:700;border-left:4px solid #E0A526}
@@ -888,13 +889,26 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
         </ul>
       </div>
 
-      <div class="price-card wide reveal">
-        <h3>Маникюр, педикюр и парикмахер-универсал</h3>
-        <div class="pc-sub">Перечень услуг</div>
-        <div class="chips">
-          <span>Маникюр</span><span>Педикюр</span><span>Дизайн ногтей</span><span>Женские стрижки</span><span>Мужские стрижки</span><span>Сложное окрашивание</span><span>Мелирование</span><span>Укладки</span><span>Депиляция</span>
-        </div>
-        <div class="price-note">Стоимость этих услуг уточняйте при записи / по прайсу мастера.</div>
+      <div class="price-card reveal">
+        <h3>Маникюр и педикюр</h3>
+        <ul class="price-list">
+          <li><span class="nm">Комбинированный / аппаратный маникюр без покрытия</span><b class="pr txt">по прайсу / уточняйте при записи</b></li>
+          <li><span class="nm">Маникюр с укреплением и покрытием гель-лак</span><b class="pr txt">по прайсу / уточняйте при записи</b></li>
+          <li><span class="nm">Креативный дизайн / френч / наращивание ногтей</span><b class="pr txt">по прайсу / уточняйте при записи</b></li>
+          <li><span class="nm">Снятие старого покрытия</span><b class="pr txt">по прайсу / уточняйте при записи</b></li>
+          <li><span class="nm">Классический и аппаратный педикюр<small>полный / обработка пальчиков</small></span><b class="pr txt">по прайсу / уточняйте при записи</b></li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Парикмахерские услуги</h3>
+        <ul class="price-list">
+          <li><span class="nm">Женские и мужские стрижки</span><b class="pr txt">по прайсу / от длины волос</b></li>
+          <li><span class="nm">Сложное окрашивание волос<small>айртач, шатуш, балаяж</small></span><b class="pr txt">по прайсу / от длины волос</b></li>
+          <li><span class="nm">Мелирование и тонирование волос</span><b class="pr txt">по прайсу / от длины волос</b></li>
+          <li><span class="nm">Окрашивание в один тон / корни</span><b class="pr txt">по прайсу / от длины волос</b></li>
+          <li><span class="nm">Вечерние и повседневные укладки, уход за волосами</span><b class="pr txt">по прайсу / от длины волос</b></li>
+        </ul>
       </div>
 
     </div>
